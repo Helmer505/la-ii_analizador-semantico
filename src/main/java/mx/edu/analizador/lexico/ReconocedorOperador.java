@@ -9,12 +9,12 @@ package mx.edu.analizador.lexico;
  * Usa la regla de la "pieza más larga": si encuentra "<<=", lo toma completo
  * en lugar de quedarse solo con "<" o con "<<".
  *
- * Orden en el Lexer: los reconocedores de comentarios y de números deben ir antes que este,
+ * Orden en el Lexer: los reconocedores de comentarios y de números deben ir ANTES que este,
  * porque "//" y "/*" empiezan con "/", y un número como ".5" empieza con ".".
  */
 public class ReconocedorOperador implements ReconocedorToken {
 
-
+    // Ordenados de MAYOR a MENOR longitud: así siempre se prueba primero el más largo.
     private static final String[] OPERADORES = {
             // 3 caracteres
             "<<=", ">>=",
@@ -45,7 +45,7 @@ public class ReconocedorOperador implements ReconocedorToken {
         return new Token(lexema, TipoToken.OPERADOR, linea, inicio, fin);
     }
 
-    /** devuelve el operador más largo que empieza en la posición actual o null si no hay ninguno. */
+    /** Devuelve el operador más largo que empieza en la posición actual, o null si no hay ninguno. */
     private String buscarOperador(Cursor cursor) {
         for (String operador : OPERADORES) {
             if (coincide(cursor, operador)) return operador;
@@ -53,7 +53,7 @@ public class ReconocedorOperador implements ReconocedorToken {
         return null;
     }
 
-    /** compara sin avanzar el cursor si el texto que sigue es igual al operador. */
+    /** Compara, sin avanzar el cursor, si el texto que sigue es igual al operador. */
     private boolean coincide(Cursor cursor, String operador) {
         for (int i = 0; i < operador.length(); i++) {
             if (cursor.siguiente(i) != operador.charAt(i)) return false;

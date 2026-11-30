@@ -12,7 +12,7 @@ int main(void) {
     s = "uno" + "dos";
     s = "texto" + 1.5;
     a = 3 - "abc";
-
+    a = 'x' & 2.0;
 
     s = "Hola" + 1;
     a = 'a' * 2;
